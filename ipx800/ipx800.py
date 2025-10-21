@@ -59,18 +59,23 @@ class GenericSlice(collections.abc.Sequence):
         self._rarg = request_arg
 
     def __getitem__(self, key):
+        """TODO: Implement this function"""
         if isinstance(key, slice):
-            return [
-                self._type(self._ipx, k + 1)
-                for k in range(key.start, key.stop, key.step)
-            ]
-        elif isinstance(key, int):
-            if key < self.__len__():
-                return self._type(self._ipx, key + 1)
-            else:
-                raise IndexError
-        else:
-            raise TypeError("Slice of 'int' is the only accepted range")
+            # Handle slice objects
+            start, stop, step = key.indices(len(self))
+            return [self[i] for i in range(start, stop, step)]
+    
+        # Handle single index
+        if key < 0:
+            key += len(self)
+    
+        if key < 0 or key >= len(self):
+            raise IndexError("list index out of range")
+    
+        # IPX800 uses 1-based indexing, Python uses 0-based
+        device_id = key + 1
+    
+        return self._type(self._ipx, device_id)
 
     def __len__(self):
         if self._length is None:
