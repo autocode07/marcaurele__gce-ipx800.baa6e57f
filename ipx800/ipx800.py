@@ -61,7 +61,7 @@ class GenericSlice(collections.abc.Sequence):
     def __getitem__(self, key):
         if isinstance(key, slice):
             return [
-                self._type(self._ipx, k + 1)
+                self._type(self._ipx, 1 + k)
                 for k in range(key.start, key.stop, key.step)
             ]
         elif isinstance(key, int):
