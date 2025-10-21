@@ -151,7 +151,8 @@ class Analog(IPX800):
         self.id = analog_id
 
     def __repr__(self) -> str:
-        return f"<ipx800.analog_sensor id={self.id}>"
+        """TODO: Implement this function"""
+        pass
 
     def __str__(self) -> str:
         return f"[IPX800-analog-sensor: id={self.id}, value={self.value}]"
