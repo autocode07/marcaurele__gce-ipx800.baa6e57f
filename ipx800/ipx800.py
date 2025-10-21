@@ -73,8 +73,6 @@ class GenericSlice(collections.abc.Sequence):
             raise TypeError("Slice of 'int' is the only accepted range")
 
     def __len__(self):
-        if self._length is None:
-            self._length = len(self._ipx._request(self._rarg))
         return self._length
 
 
