@@ -74,7 +74,7 @@ class GenericSlice(collections.abc.Sequence):
 
     def __len__(self):
         if self._length is None:
-            self._length = len(self._ipx._request(self._rarg))
+            pass
         return self._length
 
 
