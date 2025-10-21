@@ -179,7 +179,7 @@ class Analog(IPX800):
         return (self.as_volt - 0.25) / 0.028
 
     @property
-    def as_xhtx3_tc5050(self) -> float:
+    def as_xhtx3_tc5050(self) ->float:
         """Return the corresponding temperature in °C for a
         XHT-X3 TC5050 temperature sensor.
         """
