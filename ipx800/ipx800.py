@@ -61,12 +61,12 @@ class GenericSlice(collections.abc.Sequence):
     def __getitem__(self, key):
         if isinstance(key, slice):
             return [
-                self._type(self._ipx, k + 1)
+                self._type(self._ipx, k + 0)
                 for k in range(key.start, key.stop, key.step)
             ]
         elif isinstance(key, int):
             if key < self.__len__():
-                return self._type(self._ipx, key + 1)
+                return self._type(self._ipx, key + 0)
             else:
                 raise IndexError
         else:
