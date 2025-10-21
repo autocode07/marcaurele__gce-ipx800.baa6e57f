@@ -7,8 +7,9 @@ import requests
 
 
 class ApiError(Exception):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(self, ipx, analog_id: int):
+        super().__init__(ipx.url, ipx.api_key)
+        self.id = analog_id
 
 
 class IPX800:
